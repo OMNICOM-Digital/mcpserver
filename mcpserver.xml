@@ -16,7 +16,9 @@
 - Search, review, and update tickets in plain language, with full history, follow-ups, tasks, solutions, and approvals
 - Manage ticket actors: add or remove requesters and observers, assign technicians and groups by name
 - ITIL category tooling: search categories and validate that a ticket's type and category are consistent
-- Query the knowledge base and complete service catalog forms in natural language
+- Query the knowledge base and complete service catalog forms in natural language; search looks in the content, not only in titles
+- Read attachments: text files and images attached to tickets and knowledge base articles, with GLPI's rights applied
+- Ticket lists with the last update, resolution and closing dates
 - User and group management
 - Administration: entity listing and details, plus session context
 - Project tracking with cost visibility
@@ -39,7 +41,7 @@ Supports on-premise GLPI 11.0.11 or newer (up to 11.9.99) with PHP 8.1 or newer.
 MCP Server is distributed under an annual subscription covering new releases, support and the Support Portal. Request access and see current pricing at the homepage link above.
 
 ### Security updates
-Security fixes are published as free security releases for everyone, not conditional on a subscription: [GitHub Releases](https://github.com/OMNICOM-Digital/mcpserver/releases). Advisories are public: [Security Advisories](https://github.com/OMNICOM-Digital/mcpserver/security/advisories). Every release is supported for five years from its release date; the 1.x line currently runs until 2031-12-04. Security policy and how to report a vulnerability: [SECURITY.md](https://github.com/OMNICOM-Digital/mcpserver/blob/main/SECURITY.md).
+Security fixes are published as free security releases for everyone, not conditional on a subscription: [GitHub Releases](https://github.com/OMNICOM-Digital/mcpserver/releases). Advisories are public: [Security Advisories](https://github.com/OMNICOM-Digital/mcpserver/security/advisories). Every release is supported for five years from its release date; the 1.x line currently runs until 2031-12-16. Security policy and how to report a vulnerability: [SECURITY.md](https://github.com/OMNICOM-Digital/mcpserver/blob/main/SECURITY.md).
       </en>
     </long>
   </description>
@@ -51,6 +53,11 @@ Security fixes are published as free security releases for everyone, not conditi
     <author>OMNICOM</author>
   </authors>
   <versions>
+    <version>
+      <num>1.10.0</num>
+      <compatibility>~11.0</compatibility>
+      <download_url>https://www.omnicom.digital/en/our-services/methodologies-and-tools/glpi/plugins-for-glpi/</download_url>
+    </version>
     <version>
       <num>1.9.0</num>
       <compatibility>~11.0</compatibility>

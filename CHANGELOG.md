@@ -4,13 +4,37 @@ Public summary of MCP Server releases. Full release packages are available to su
 
 ## Support line and release convention
 
-- **Support period:** every release is supported for five years from its release date on [GitHub Releases](https://github.com/OMNICOM-Digital/mcpserver/releases); the 1.x line runs until **2031-12-04** and moves with every release. A security release does not restart the support period of the release it fixes.
+- **Support period:** every release is supported for five years from its release date on [GitHub Releases](https://github.com/OMNICOM-Digital/mcpserver/releases); the 1.x line runs until **2031-12-16** and moves with every release. A security release does not restart the support period of the release it fixes.
 - **Feature releases** (`1.x.0`, roughly monthly): new tools and features that fit the existing permission and write-confirmation model. They stay in the 1.x line (each with its own five years of support) and are delivered to subscribers.
 - **Patch releases** (`1.x.y`): fixes only, no new features.
 - **Security releases:** a patch release that fixes a vulnerability, published as a GitHub Release with the fix as a patch file (and in the release notes), plus a Security Advisory. Free for everyone; it contains the patch, not the full plugin. Subscribers also get the full release through the Support Portal.
 - **Tags** are the plain version number without a prefix (for example `1.8.1`), matching the version in `setup.php` and `mcpserver.xml`.
 - Entries prefixed **Security:** fix a vulnerability or close a security gap.
 - A new line (2.0) is opened only if the security model, authentication or intended use changes substantially; it gets its own support period, announced in advance.
+
+## 1.10.0
+
+- Requires GLPI 11.0.11 or newer (up to 11.9.x) and PHP 8.1 or newer
+- Reading attachments: new tool `glpi_read_document` gives the AI the content of a document attached to a ticket (including its followups, tasks, solutions and approvals) or to a knowledge base article. Text files come back as text, images (PNG, JPEG, GIF, WebP) as an image the AI can see; large files and logs are read in pages or from the end. Images are re-encoded before they leave GLPI, which removes EXIF data. An image pasted into a text shows up for the AI as a marker it can open
+- Search finds content, not only titles: knowledge base search looks in the answer too (through GLPI's own knowledge base search), ticket search in the title and description, project search in name, code, description and comment. Up to five search terms in one call
+- Last update in ticket lists: `glpi_list_tickets` and `glpi_search_tickets` return the last update, resolution and closing date of each ticket, can filter by any of these dates and sort by last update, opening date or number
+- Ticket type and assignee in one call: `glpi_create_ticket` takes the type (Incident or Service request) and a group or technician to assign; the preview shows who will be assigned, including the assignment GLPI takes from the category
+- Category search shows each category's group and responsible technician
+- Approval card: "Approve and write" and "Don't write" work in Claude Code; the AI's line under the card names the object in the user's language
+- Connectivity: Claude's second outbound range `153.61.208.0/20` is recognised and in the suggested firewall rules; Microsoft service tags of 7 December 2026
+- Settings: "Allow reading attachment content" (on by default) and "Maximum tokens per document read" in Setup > MCP Server > Behavior, both logged in the History tab
+- Fixed: the date filter of `glpi_search_tickets` now works, and `date_to` includes that whole day
+- Security: update tools accept only listed fields; internal keys, the entity and the recursive flag cannot be changed through any tool
+- Security: field rights that GLPI does not check on update (priority, SLA/OLA, category for the ticket type, FAQ publishing) are checked by the plugin
+- Security: assigning on create is checked as in GLPI's ticket form
+- Security: reading a document follows GLPI's rights, including private followups; a missing document and one the user may not see give the same answer
+- Security: OAuth tokens are removed when a user is deactivated, moved to the trash or purged
+- Security: OAuth discovery is built from GLPI's configured URL, not from the request's `Host` header
+- Security: creating users no longer takes a password, and a profile is assigned only if it has no more rights than the caller's
+- Security: uploads without the document create right only to a ticket the user can see; a failed attachment leaves no orphan document
+- Changed result shape: `glpi_search_tickets`, `glpi_search_knowbase` and `glpi_search_projects` return an object instead of a plain list. AI clients adapt on their own; scripts that call these tools directly need a change
+- Known limit: text in an attachment the AI reads can try to steer it, like text in a ticket. Switch off "Allow reading attachment content" if attachments must not reach the AI
+- Upgrade: run the plugin update in Setup > Plugins, clear the GLPI cache (`php bin/console cache:clear`), then reconnect your AI clients and start a new chat
 
 ## 1.9.0
 
