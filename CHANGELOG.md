@@ -12,6 +12,13 @@ Public summary of MCP Server releases. Full release packages are available to su
 - Entries prefixed **Security:** fix a vulnerability or close a security gap.
 - A new line (2.0) is opened only if the security model, authentication or intended use changes substantially; it gets its own support period, announced in advance.
 
+## 1.10.1
+
+Security release for 1.10.0, published as a patch file on GitHub Releases. Free for everyone. No new features, no database change.
+
+- Security: OAuth tokens are now removed when a user is moved to the trash. In 1.10.0 they were kept, and restoring the user from the trash made them valid again. Deactivating and purging a user already removed them
+- Upgrade: apply the patch (or install the full 1.10.1 package), then run **Update** for MCP Server in Setup > Plugins
+
 ## 1.10.0
 
 - Requires GLPI 11.0.11 or newer (up to 11.9.x) and PHP 8.1 or newer

@@ -54,6 +54,11 @@ Security fixes are published as free security releases for everyone, not conditi
   </authors>
   <versions>
     <version>
+      <num>1.10.1</num>
+      <compatibility>~11.0</compatibility>
+      <download_url>https://www.omnicom.digital/en/our-services/methodologies-and-tools/glpi/plugins-for-glpi/</download_url>
+    </version>
+    <version>
       <num>1.10.0</num>
       <compatibility>~11.0</compatibility>
       <download_url>https://www.omnicom.digital/en/our-services/methodologies-and-tools/glpi/plugins-for-glpi/</download_url>
