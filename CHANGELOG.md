@@ -17,6 +17,10 @@ Public summary of MCP Server releases. Full release packages are available to su
 Security release for 1.10.0, published as a patch file on GitHub Releases. Free for everyone. No new features, no database change.
 
 - Security: OAuth tokens are now removed when a user is moved to the trash. In 1.10.0 they were kept, and restoring the user from the trash made them valid again. Deactivating and purging a user already removed them
+- Security: ticket approvals (`glpi_get_ticket_validations`) are returned only to users who may view approvals in GLPI. Before, anyone who could read the ticket got the approvers and approval comments (since 1.9.0)
+- Security: updating a knowledge base article (`glpi_update_knowbase_item`) requires the knowledge base update right, as GLPI's own form. Before, the article's author could edit it, and publish it to the FAQ, without that right (since 1.9.0)
+- Security: adding or removing a ticket's requesters and observers (`glpi_add_ticket_actor`, `glpi_remove_ticket_actor`) requires the ticket update right, as GLPI's ticket form. Before, the requester of a new ticket could do it without any update right (since 1.9.0)
+- Security: a request whose JSON-RPC `method` is not a string gets the normal `invalid_json_rpc_request` answer instead of an HTTP 500
 - Upgrade: apply the patch (or install the full 1.10.1 package), then run **Update** for MCP Server in Setup > Plugins
 
 ## 1.10.0
