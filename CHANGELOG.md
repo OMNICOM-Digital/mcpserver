@@ -4,13 +4,30 @@ Public summary of MCP Server releases. Full release packages are available to su
 
 ## Support line and release convention
 
-- **Support period:** every release is supported for five years from its release date on [GitHub Releases](https://github.com/OMNICOM-Digital/mcpserver/releases); the 1.x line runs until **2031-12-16** and moves with every release. A security release does not restart the support period of the release it fixes.
+- **Support period:** every release is supported for five years from its release date on [GitHub Releases](https://github.com/OMNICOM-Digital/mcpserver/releases); the 1.x line runs until **2031-12-28** and moves with every release. A security release does not restart the support period of the release it fixes.
 - **Feature releases** (`1.x.0`, roughly monthly): new tools and features that fit the existing permission and write-confirmation model. They stay in the 1.x line (each with its own five years of support) and are delivered to subscribers.
 - **Patch releases** (`1.x.y`): fixes only, no new features.
 - **Security releases:** a patch release that fixes a vulnerability, published as a GitHub Release with the fix as a patch file (and in the release notes), plus a Security Advisory. Free for everyone; it contains the patch, not the full plugin. Subscribers also get the full release through the Support Portal.
 - **Tags** are the plain version number without a prefix (for example `1.8.1`), matching the version in `setup.php` and `mcpserver.xml`.
 - Entries prefixed **Security:** fix a vulnerability or close a security gap.
 - A new line (2.0) is opened only if the security model, authentication or intended use changes substantially; it gets its own support period, announced in advance.
+
+## 1.11.0
+
+- Requires GLPI 11.0.11 or newer, or GLPI 12.0, and PHP 8.2 or newer (GLPI 12 itself needs 8.3). One package for both
+- GLPI 12: tools, sign-in and the approval of writes work the same way as on GLPI 11
+- Knowledge base on GLPI 12: GLPI 12 replaced categories with parent articles. The AI can file an article under another one, and the preview says who else will see it because of that. An article that has others below it cannot be deleted; the preview says why
+- GLPI 12 asks for the password again before changes to users, groups and profiles on its own pages. Writes through MCP Server do not ask, like calls to GLPI's own API; all rights still apply, and the tools that create users and groups or change group membership are off by default
+- OLA dates cannot be set on a ticket on GLPI 12, which keeps them with the assigned group
+- `glpi_list_overdue_tickets` returns the due date (`time_to_resolve`)
+- Fixed: the list of overdue tickets always came back empty (versions 1.2.0 to 1.10.1)
+- Fixed: a finished write was reported as failed when only its result card could not be built
+- Fixed: adding a user to a group they are already in answers that nothing changed
+- Security: a ticket's category and location must be available in the ticket's entity. Before, one from another entity was accepted and its name was shown in the preview (up to 1.10.1)
+- Security: a preview no longer shows the name of a user or group the person may not see in GLPI (up to 1.10.1)
+- Security: database errors no longer reach the AI client with their SQL statement
+- Security: the ticket timeline no longer carries the storage path and checksum of documents
+- Upgrade: install the package, run **Update** for MCP Server in Setup > Plugins, clear the GLPI cache and reconnect your AI clients. Moving to GLPI 12: update this plugin first, see the [README](README.md#moving-from-glpi-11-to-glpi-12)
 
 ## 1.10.1
 

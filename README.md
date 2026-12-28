@@ -6,9 +6,9 @@
 
 <p align="center">
   <a href="https://www.omnicom.digital/en/our-services/methodologies-and-tools/glpi/plugins-for-glpi/"><img src="https://img.shields.io/badge/Get%20it-omnicom.digital-c2304e" alt="Get it at omnicom.digital" /></a>
-  <a href="https://github.com/OMNICOM-Digital/mcpserver/releases/latest"><img src="https://img.shields.io/badge/release-1.10.0-13A688" alt="Release 1.10.0" /></a>
+  <a href="https://github.com/OMNICOM-Digital/mcpserver/releases/latest"><img src="https://img.shields.io/badge/release-1.11.0-13A688" alt="Release 1.11.0" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-13A688" alt="GPLv3 license" /></a>
-  <a href="https://plugins.glpi-project.org/#/plugin/mcpserver"><img src="https://img.shields.io/badge/GLPI-11.0.11--11.9-13A688" alt="GLPI 11.0.11-11.9" /></a>
+  <a href="https://plugins.glpi-project.org/#/plugin/mcpserver"><img src="https://img.shields.io/badge/GLPI-11.0.11--12.0-13A688" alt="GLPI 11.0.11-12.0" /></a>
 </p>
 
 **The first official MCP Server plugin for GLPI.**
@@ -31,6 +31,8 @@ Need only read access? [MCP Server Lite](https://github.com/OMNICOM-Digital/mcps
 - **ITIL analytics**: flags data inconsistencies against ITIL best practices, including misclassified ticket types
 - **ITIL categories**: search the category tree and validate that a ticket's type and category are consistent
 - **Administration**: list and inspect entities, and read the current session context
+- **GLPI 12** (new in 1.11.0): the same package runs on GLPI 11 and GLPI 12. On GLPI 12, where parent articles replaced knowledge base categories, the preview says who else will see an article because of where it is filed
+- **Overdue tickets** (fixed in 1.11.0): the list of tickets past their time to resolve, with the due date
 - **Reading attachments** (new in 1.10.0): the AI can read text files and see images attached to a ticket, its followups, tasks and solutions, or to a knowledge base article, with GLPI's rights applied. Large files and logs are read in pages; image metadata (EXIF) is removed. Admins can switch it off in Setup > MCP Server
 - **Content search** (new in 1.10.0): knowledge base, ticket and project search look in the text, not only in titles, with up to five search terms in one call
 - **Last update in ticket lists** (new in 1.10.0): ticket lists show when each ticket was last updated, resolved and closed, and can be filtered and sorted by these dates
@@ -95,16 +97,23 @@ If a patch does not apply, e-mail security@omnicom.digital with your plugin vers
 
 ## Compatibility
 
-- GLPI 11.0.11 - 11.9.99 and PHP 8.1 or newer. GLPI refuses to activate the plugin on an older release, so upgrade GLPI first if needed
+- GLPI 11.0.11 or newer, or GLPI 12.0, and PHP 8.2 or newer (GLPI 12 itself needs 8.3). GLPI refuses to activate the plugin on an older release, so upgrade GLPI first if needed
 - No GLPI core patch is needed: the OAuth fix the plugin relies on is part of GLPI core
 - On-premise GLPI: supported and listed on the [GLPI Plugins marketplace](https://plugins.glpi-project.org/#/plugin/mcpserver). GLPI Cloud: installation is in progress.
 - Twig-based front end; no raw SQL; all front/ajax endpoints permission-checked
 
 ## Status
 
-Version 1.10.0 (61 tools: 34 read, 27 write, plus one internal tool used by the approval view), live-verified end-to-end against a demo GLPI instance (Tickets, Knowledge base, Users/groups, Forms, Projects, ITIL analytics, Administration). See [CHANGELOG.md](CHANGELOG.md) for release history.
+Version 1.11.0 (61 tools: 34 read, 27 write, plus one internal tool used by the approval view), live-verified end-to-end against demo GLPI 11 and GLPI 12 instances (Tickets, Knowledge base, Users/groups, Forms, Projects, ITIL analytics, Administration). See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 Upgrading from an earlier version: run the plugin update in Setup > Plugins, clear the GLPI cache (`php bin/console cache:clear` in the GLPI root), then reconnect your AI clients and start a new chat. The update from a version before 1.9.0 switches off deleting knowledge base articles and removing ticket actors once; switch them on again in Setup > MCP Server if you use them. Since 1.10.0, `glpi_search_tickets`, `glpi_search_knowbase` and `glpi_search_projects` return an object instead of a plain list; scripts that call them directly need a change.
+
+### Moving from GLPI 11 to GLPI 12
+
+1. **Update this plugin to 1.11.0 first, while still on GLPI 11.** Versions up to 1.10.x do not load on GLPI 12
+2. Upgrade GLPI to 12
+3. GLPI suspends all plugins during the upgrade and the MCP address answers 404. In Setup > Plugins choose **Resume execution of all active plugins**, or run `php bin/console plugin:resume_execution`
+4. Reconnect your AI clients
 
 ## Licensing
 
